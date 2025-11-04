@@ -1,0 +1,38 @@
+﻿<Window x:Class="lab8.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        xmlns:local="clr-namespace:lab8"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="700" Width="1100">
+    <Grid>
+        <Image HorizontalAlignment="Left" Height="65" Margin="30,28,0,0" VerticalAlignment="Top" Width="308" Source="/function.png"/>
+        <TextBox x:Name="txtXn"  HorizontalAlignment="Left" Margin="669,20,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" RenderTransformOrigin="0.892,0.838"/>
+        <TextBox x:Name="txtXk" HorizontalAlignment="Left" Margin="669,55,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="txtH" HorizontalAlignment="Left" Margin="669,94,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Початок інтервалу:" HorizontalAlignment="Left" Margin="520,15,0,0" VerticalAlignment="Top" Width="119" Height="26"/>
+        <Label Content="Кінець інтервалу:" HorizontalAlignment="Left" Margin="520,50,0,0" VerticalAlignment="Top" Width="108" Height="26"/>
+        <Label Content="Крок:" HorizontalAlignment="Left" Margin="520,94,0,0" VerticalAlignment="Top" Width="87" Height="26"/>
+        <TabControl Margin="30,169,39,14">
+            <TabItem Header="Таблиця даних">
+                <DataGrid x:Name="dgResults" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="x" Binding="{Binding X, StringFormat=F2}" Width="80"/>
+                        <DataGridTextColumn Header="|sin(x)|" Binding="{Binding Y, StringFormat=F3}" Width="80"/>
+                        <DataGridTextColumn Header="Iterative" Binding="{Binding Y_cycle, StringFormat=F3}" Width="80"/>
+                        <DataGridTextColumn Header="Recursive" Binding="{Binding Y_rec, StringFormat=F3}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Графіки">
+                <lvc:CartesianChart 
+            x:Name="ResultChart"
+            LegendLocation="Bottom"/>
+            </TabItem>
+        </TabControl>
+        <Button x:Name="btnCalculate" Content="Розрахувати" HorizontalAlignment="Left" Margin="604,144,0,0" VerticalAlignment="Top" Width="106" Click="btnCalculate_Click"/>
+
+    </Grid>
+</Window>
